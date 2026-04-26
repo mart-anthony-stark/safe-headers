@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHeaders</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header-bar">
+        <h1>Safe<span class="highlight">Headers</span></h1>
+        <button id="settings-btn" title="Settings">⚙️</button>
+    </div>
+    
+    <div class="status-panel">
+        <div id="loading" class="hidden">Checking headers...</div>
+        <div class="panel-top">
+            <div id="mode-badge" class="badge">Lightweight Mode</div>
+            <div id="score-badge" class="score-badge">--/10</div>
+        </div>
+        <div id="url-display"></div>
+    </div>
+
+    <div class="results-container">
+        <ul id="headers-list">
+            <!-- Dynamically populated -->
+        </ul>
+    </div>
+
+    <div class="footer">
+        Created by <a href="https://github.com/mart-anthony-stark" target="_blank">mart-anthony-stark</a>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

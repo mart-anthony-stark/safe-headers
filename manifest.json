@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SafeHeaders",
+  "version": "1.0",
+  "description": "Checks the security headers of the current website with both lightweight and background tracking options.",
+  "author": "mart-anthony-stark",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Security Headers"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

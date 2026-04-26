@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - SafeHeaders</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Settings</h1>
+            <p>Configure how SafeHeaders operates.</p>
+        </header>
+
+        <section class="card">
+            <h2>Operation Mode</h2>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="mode" value="lightweight" checked>
+                    <div class="radio-content">
+                        <span class="radio-title">Lightweight Fetch (Default)</span>
+                        <span class="radio-desc">Makes a quick HTTP request when you open the popup. Fast, but might miss headers behind authentication.</span>
+                    </div>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="mode" value="background">
+                    <div class="radio-content">
+                        <span class="radio-title">Background Tracking</span>
+                        <span class="radio-desc">Intercepts actual network traffic in the background. Highly accurate, but requires more resources.</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Custom Headers</h2>
+            <p class="subtitle">Add exact header names you want to monitor (e.g., <code>X-Powered-By</code>, <code>Server</code>).</p>
+            
+            <div class="input-group">
+                <input type="text" id="new-header-input" placeholder="Enter header name...">
+                <button id="add-header-btn">Add</button>
+            </div>
+
+            <ul id="custom-headers-list">
+                <!-- Dynamically populated -->
+            </ul>
+        </section>
+        
+        <div id="status-message" class="status-msg hidden">Saved successfully!</div>
+        
+        <div class="footer" style="text-align: center; margin-top: 30px; padding: 16px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border);">
+            Created by <a href="https://github.com/mart-anthony-stark" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">mart-anthony-stark</a>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
