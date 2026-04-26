@@ -4,6 +4,9 @@
   "version": "1.0",
   "description": "Checks the security headers of the current website with both lightweight and background tracking options.",
   "author": "mart-anthony-stark",
+  "icons": {
+    "128": "icon128.png"
+  },
   "permissions": [
     "activeTab",
     "storage",

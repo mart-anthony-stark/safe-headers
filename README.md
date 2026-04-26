@@ -1,8 +1,15 @@
-# SafeHeaders
+<div align="center">
+  <img src="icon128.png" alt="SafeHeaders Logo" width="128" />
+  <h1>SafeHeaders</h1>
+</div>
 
 A sleek, intuitive Chrome Extension built to audit and evaluate the security headers of modern websites. Designed with a premium custom dark mode UI and a dynamic grading system.
 
 Created by: [mart-anthony-stark](https://github.com/mart-anthony-stark)
+
+---
+
+![SafeHeaders Screenshot](screenshot.png)
 
 ## Features
 
