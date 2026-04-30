@@ -31,6 +31,7 @@ async function init() {
     }
 
     document.getElementById('url-display').textContent = tab.url;
+    lastResults.url = tab.url;
 
     let headersMap = {};
 
@@ -128,12 +129,69 @@ const headerWeights = {
     'cross-origin-resource-policy': 0.5
 };
 
+let lastResults = { url: '', items: [] };
+
+function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+}
+
+function buildCopyText(items, missingOnly) {
+    const filtered = missingOnly ? items.filter(i => !i.present) : items;
+    if (filtered.length === 0) return missingOnly ? 'No missing security headers — all good!' : '';
+
+    const lines = [];
+    lines.push(`SafeHeaders Report${lastResults.url ? ' — ' + lastResults.url : ''}`);
+    lines.push(missingOnly ? 'Missing Security Headers:' : 'All Security Headers:');
+    lines.push('');
+
+    filtered.forEach(item => {
+        lines.push(`[${item.present ? 'PRESENT' : 'MISSING'}] ${item.name}`);
+        if (item.desc) lines.push(`  Description: ${item.desc}`);
+        if (item.present && item.value) lines.push(`  Current Value: ${item.value}`);
+        if (item.add) lines.push(`  Recommended: ${item.add}`);
+        lines.push('');
+    });
+
+    return lines.join('\n').trim();
+}
+
+async function copyToClipboard(text, feedbackMsg) {
+    const feedback = document.getElementById('copy-feedback');
+    try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = feedbackMsg;
+        feedback.className = 'copy-feedback success';
+    } catch (err) {
+        feedback.textContent = 'Copy failed';
+        feedback.className = 'copy-feedback error';
+    }
+    setTimeout(() => {
+        feedback.textContent = '';
+        feedback.className = 'copy-feedback';
+    }, 2000);
+}
+
+document.getElementById('copy-all-btn').addEventListener('click', () => {
+    const text = buildCopyText(lastResults.items, false);
+    if (!text) return;
+    copyToClipboard(text, 'Copied all!');
+});
+
+document.getElementById('copy-missing-btn').addEventListener('click', () => {
+    const text = buildCopyText(lastResults.items, true);
+    if (!text) return;
+    copyToClipboard(text, 'Copied missing!');
+});
+
 function renderResults(headersMap, headersToCheck) {
     const list = document.getElementById('headers-list');
     list.innerHTML = '';
 
     let earnedWeight = 0;
     let totalWeight = 0;
+    lastResults.items = [];
 
     headersToCheck.forEach(h => {
         const val = headersMap[h];
@@ -147,11 +205,20 @@ function renderResults(headersMap, headersToCheck) {
         // simple evaluation
         let statusCls = 'error';
         let statusText = 'Missing';
-        
+
         if (presents) {
             statusCls = 'success';
             statusText = 'Present';
         }
+
+        const metaForCopy = headerMetadata[h];
+        lastResults.items.push({
+            name: h,
+            present: presents,
+            value: val || '',
+            desc: metaForCopy ? stripHtml(metaForCopy.desc) : '',
+            add: metaForCopy ? metaForCopy.add : ''
+        });
 
         const li = document.createElement('li');
         li.className = `header-item ${statusCls}`;

@@ -100,6 +100,51 @@ h1 {
     text-overflow: ellipsis;
 }
 
+.copy-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px 0;
+    flex-wrap: wrap;
+}
+
+.copy-btn {
+    background-color: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.15s;
+    font-family: var(--font-family);
+}
+
+.copy-btn:hover {
+    background-color: rgba(56, 189, 248, 0.2);
+    transform: translateY(-1px);
+}
+
+.copy-btn:active {
+    transform: translateY(0);
+}
+
+.copy-feedback {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    transition: opacity 0.2s;
+}
+
+.copy-feedback.success {
+    color: var(--success);
+}
+
+.copy-feedback.error {
+    color: var(--error);
+}
+
 .results-container {
     padding: 12px 20px;
     max-height: 400px;
